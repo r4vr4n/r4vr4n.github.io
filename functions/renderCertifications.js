@@ -2,7 +2,9 @@ import { DOM_IDS } from "../constants/dom-ids.js"
 import {
   getAndClearElement,
   createElement,
-  createPeriodLocationHTML,
+  createLocationHTML,
+  createPeriodHTML,
+  createSeparatorHTML,
 } from "../utils/dom.js"
 
 /**
@@ -18,12 +20,9 @@ export function renderCertifications(certifications) {
 
     element.innerHTML = `
       <div class="certification-header">
-        <div>
-          <div class="cert-name">${cert.name}</div>
-          <div class="cert-issuer">${cert.issuer}</div>
-          <div class="cert-id">Credential ID: <a href="${cert.url}" target="_blank" rel="noopener noreferrer">${cert.id}</a></div>
-        </div>
-        ${createPeriodLocationHTML(cert.period, cert.location)}
+        <div class="cert-name">${cert.name}</div>
+        <div class="cert-line"><span class="cert-issuer">${cert.issuer}</span>${createLocationHTML(cert.location)}${createSeparatorHTML()}<span class="cert-id">Credential ID: <a href="${cert.url}" target="_blank" rel="noopener noreferrer">${cert.id}</a></span></div>
+        ${createPeriodHTML(cert.period)}
       </div>
     `
 

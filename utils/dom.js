@@ -69,18 +69,35 @@ export function createListItemsHTML(items) {
 }
 
 /**
- * Generates the period/location column shared by job, education and
- * certification header rows.
- * @param {string} period - Date range text
- * @param {string} location - Location text
- * @returns {string} HTML string for the period/location column
+ * A visible " | " between inline fields. It's real text (not a CSS gap or
+ * border), so PDF text extraction keeps the fields apart.
+ * @returns {string} HTML string for the separator
  */
-export function createPeriodLocationHTML(period, location) {
-  return `
-    <div>
-      <div class="period">${period}</div>
-      <div class="location">${location}</div>
-    </div>
-  `
+export function createSeparatorHTML() {
+  return `<span class="sep"> | </span>`
+}
+
+/**
+ * Generates the inline " | location" run that follows the company,
+ * institution or issuer on the same line.
+ * @param {string} location - Location text
+ * @returns {string} HTML string for the location run
+ */
+export function createLocationHTML(location) {
+  return `${createSeparatorHTML()}<span class="location">${location}</span>`
+}
+
+/**
+ * Generates the date line of a job, education or certification entry.
+ *
+ * Its own left-aligned line on purpose. A right-aligned date column gets
+ * reattached to the wrong entry by layout-based resume parsers (ATS), and
+ * dates sharing a line with the company get read as part of the company
+ * name by heuristic parsers, leaving the date field empty.
+ * @param {string} period - Date range text
+ * @returns {string} HTML string for the date line
+ */
+export function createPeriodHTML(period) {
+  return `<div class="period">${period}</div>`
 }
 

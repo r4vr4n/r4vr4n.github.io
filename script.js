@@ -8,6 +8,7 @@ import {
   renderEducation,
   renderPersonalInfo,
   renderSkills,
+  renderSummary,
   renderWorkExperience,
   setupDownloadButton,
 } from "./functions/index.js"
@@ -40,11 +41,18 @@ function syncDocumentMeta(personalInfo, workExperience) {
 document.addEventListener("DOMContentLoaded", () => {
   try {
     // Destructure data for cleaner access
-    const { personalInfo, workExperience, skills, education, certifications } =
-      RESUME_DATA
+    const {
+      personalInfo,
+      summary,
+      workExperience,
+      skills,
+      education,
+      certifications,
+    } = RESUME_DATA
 
     // Render all sections
     renderPersonalInfo(personalInfo)
+    renderSummary(summary)
     renderWorkExperience(workExperience)
     renderSkills(skills)
     renderEducation(education)

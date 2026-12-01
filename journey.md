@@ -99,9 +99,13 @@ real time over Centrifugo WebSockets.
   3.5-minute wait before tests start.
 - Set up git hooks, lint rules, and a coding rule book used by the team and AI coding agents.
 
+**Infrastructure:** worked hands-on with AWS and Docker.
+
 **Stack:** TypeScript, React 19, TanStack (Query, Table, Router, Virtual), Zustand, React Flow, ELK.js,
 Monaco · Python, FastAPI, SQLAlchemy, Alembic, Pydantic · PostgreSQL, Neo4j, Snowflake · Temporal,
-Centrifugo, SSE · Auth0 · Playwright, Vitest, pytest · GitHub Actions
+Centrifugo, SSE · Auth0 · Playwright, Vitest, pytest · GitHub Actions · AWS, Docker
+
+<!-- Add: which AWS services and what runs on them; Docker in production or dev/CI only. -->
 
 <!-- Add: screenshots or a short demo if allowed, what I learned, a favourite technical decision. -->
 
@@ -119,7 +123,8 @@ its services to their own clients under their own brand.
 ### What I built
 
 - **Activity feed, end to end (UI and API):** one place for the internal team to follow client
-  onboarding. It covers 18 event types, with filters and infinite scroll.
+  onboarding. It covers 18 event types, with filters and infinite scroll. The UI is React; the API is
+  Node.js and Express on MongoDB.
 - **Moved server data from Redux Toolkit to React Query,** with typed query hooks and one central
   registry of query keys. This removed duplicate API calls and a lot of repetitive code.
 - **DCTable:** a reusable table on TanStack Table and TanStack Virtual, with server-side pagination,
@@ -133,11 +138,16 @@ its services to their own clients under their own brand.
   - migrated to React Router v6
   - fixed lint issues across more than 1,000 files
   - maintained the Storybook component library
+- **Team:** reviewed teammates' code, mentored junior engineers and took technical interviews for
+  hiring.
 
 **Stack:** React 17 → 19, TypeScript, MUI v5, React Query, Redux Toolkit, TanStack Table and Virtual,
-Lexical, React Router v6, React Hook Form, Vite, Nx, Cypress, Jest, Storybook
+Lexical, React Router v6, React Hook Form, Vite, Nx, Cypress, Jest, Storybook · Node.js, Express,
+MongoDB
 
-<!-- Add: backend stack for the activity feed, bundle size before → after. -->
+<!-- Add: bundle size before → after. Which CI/CD work was here beyond pre-commit → CI (deploy
+pipelines, preview environments, lint/test gates: confirmed done somewhere, job not yet pinned). -->
+<!-- Confirmed 1 Dec 2026: took 10–25 technical interviews in total across DashClicks and Zeitview. -->
 
 ---
 
@@ -182,7 +192,16 @@ The internal tool Zeitview's analysts use to review drone imagery and produce in
 - Worked directly with the analysts to decide what to build. It replaced the external tools they had
   relied on and made analysis and report generation faster.
 
-<!-- Add: the analyst workflow step by step, which tools it replaced, a before/after number. -->
+<!-- Add: the analyst workflow step by step, which tools it replaced. No before/after number is
+known (confirmed 1 Dec 2026), so keep "faster" without a figure. -->
+
+### Across Zeitview
+
+- Beyond the interns, mentored junior engineers and took technical interviews for hiring.
+- Worked hands-on with AWS and Docker.
+
+<!-- Add: which AWS services (EC2, S3, Lambda?) and what was deployed on them; whether Docker ran
+production services or local dev/CI. Confirmed used, details not yet written down. -->
 
 ### Construction Monitoring
 

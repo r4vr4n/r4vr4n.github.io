@@ -8,8 +8,12 @@ Thumbs.db
 # Personal working notes (not for public repo)
 data.md
 interview-prep.md
+profile-notes.md
 crash-courses/
 
 # Dependencies (if tooling is added later)
 node_modules/
 dump.md
+
+# Python venv for scripts/check-ats.py
+.venv-ats/

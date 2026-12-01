@@ -4,7 +4,8 @@ import {
   createElement,
   createTechStackHTML,
   createListItemsHTML,
-  createPeriodLocationHTML,
+  createLocationHTML,
+  createPeriodHTML,
 } from "../utils/dom.js"
 
 /**
@@ -33,7 +34,7 @@ export function renderWorkExperience(experiences) {
       : `<span class="company">${job.company}</span>`
 
     const clientHTML = job.client
-      ? `<span class="client">· Client: ${
+      ? `<span class="client"> · Client: ${
           job.clientUrl
             ? `<a href="${job.clientUrl}" target="_blank" rel="noopener noreferrer">${job.client}</a>`
             : job.client
@@ -42,11 +43,9 @@ export function renderWorkExperience(experiences) {
 
     jobElement.innerHTML = `
       <div class="job-header">
-        <div>
-          <div class="position">${job.position}</div>
-          <div class="company-line">${companyHTML}${clientHTML}</div>
-        </div>
-        ${createPeriodLocationHTML(job.period, job.location)}
+        <div class="position">${job.position}</div>
+        <div class="company-line">${companyHTML}${clientHTML}${createLocationHTML(job.location)}</div>
+        ${createPeriodHTML(job.period)}
       </div>
       ${achievementHTML}
       <ul>

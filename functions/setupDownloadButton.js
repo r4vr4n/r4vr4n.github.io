@@ -1,12 +1,24 @@
 import { DOM_IDS } from "../constants/dom-ids.js"
 
 /**
- * Triggers the browser's native print-to-PDF, which keeps the resume's
- * text selectable/searchable (ATS parsers read a rasterized PDF as an
- * image with no extractable text).
+ * The exported resume PDF in the repo root, served next to index.html.
+ * Re-export it whenever the resume content or layout changes (see AGENTS.md),
+ * otherwise the download goes stale against the page.
  */
-function generatePDF() {
-  window.print()
+const RESUME_PDF_PATH =
+  "Rajeev Ranjan - Full-Stack Engineer (Frontend-focused) Resume.pdf"
+
+/**
+ * Downloads the exported resume PDF directly, instead of opening the print
+ * dialog. Ctrl/Cmd+P still opens the browser's own print preview.
+ */
+function downloadPDF() {
+  const link = document.createElement("a")
+  link.href = encodeURI(RESUME_PDF_PATH)
+  link.download = RESUME_PDF_PATH
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
 }
 
 /**
@@ -16,14 +28,6 @@ export function setupDownloadButton() {
   const downloadBtn = document.getElementById(DOM_IDS.DOWNLOAD_BTN)
 
   if (downloadBtn) {
-    downloadBtn.addEventListener("click", generatePDF)
+    downloadBtn.addEventListener("click", downloadPDF)
   }
-
-  // Handle keyboard shortcut (Ctrl+P / Cmd+P)
-  document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === "p") {
-      e.preventDefault()
-      generatePDF()
-    }
-  })
 }

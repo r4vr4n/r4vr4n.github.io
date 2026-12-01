@@ -2,7 +2,8 @@ import { DOM_IDS } from "../constants/dom-ids.js"
 import {
   getAndClearElement,
   createElement,
-  createPeriodLocationHTML,
+  createLocationHTML,
+  createPeriodHTML,
 } from "../utils/dom.js"
 
 /**
@@ -18,11 +19,9 @@ export function renderEducation(education) {
 
     element.innerHTML = `
       <div class="education-header">
-        <div>
-          <div class="degree">${edu.degree}</div>
-          <div class="institution">${edu.institution}</div>
-        </div>
-        ${createPeriodLocationHTML(edu.period, edu.location)}
+        <div class="degree">${edu.degree}</div>
+        <div class="institution-line"><span class="institution">${edu.institution}</span>${createLocationHTML(edu.location)}</div>
+        ${createPeriodHTML(edu.period)}
       </div>
     `
 
