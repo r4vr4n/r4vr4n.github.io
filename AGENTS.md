@@ -54,8 +54,8 @@ Personal resume site (static HTML/CSS/vanilla JS, no build step). See [README.md
 - Concise wording: cut filler words, keep the meaning. Vary the opening verbs (Built, Engineered,
   Developed, Delivered, Shipped, Launched...); checkers penalise one verb repeated across bullets.
   Avoid decorative symbols such as "→" in resume text (write "to").
-- Keep the page uncluttered: every bullet fits on one line, at most 5 bullets for recent jobs and 1–4
-  for older ones, no per-job tech-stack lines (the bold tech in bullets covers it). Detail that gets cut
+- Keep the page uncluttered: every bullet fits on one line, at most 5 bullets for recent jobs & Zeitview
+  (the longest, most senior role) and 1–4 for older ones, no per-job tech-stack lines (the bold tech in bullets covers it). Detail that gets cut
   belongs in `interview-prep.md`, not back on the page.
 - Summary (rendered at the top since Dec 2026): 2 lines on Letter, carrying years of experience & the
   core stack. Skills: ~8 rows grouped by area (Languages & UI, Frontend, UI & Visualization, Backend,
@@ -117,8 +117,8 @@ the wrong jobs, and the contact details landed inside Experience. Keep these lay
 Baseline (1 Dec 2026, after the keyword rewrite): check-ats 139/139 on both parsers (old two-column
 layout: 83/103 & 90/103); OpenResume: every field correct (name, email, phone, location, 6 jobs with
 company/title/date, 2 education entries); DailyRemote 96/100 (only Seniority 67: skills without a
-bullet & leadership signals); Scale.jobs 87 overall / 82 content. Fit: ~45pt spare on A4, ~15pt on
-Letter, so any addition must be paid for by a cut.
+bullet & leadership signals); Scale.jobs 87 overall / 82 content. Fit (after the Zeitview infra bullet): ~25pt
+spare on A4, ~6pt on Letter, so any addition must be paid for by a cut.
 - The printed resume must fit on **one page on both A4 and Letter**. Watch for bullets that wrap onto a
   second line for only a word or two, and tighten them.
 - Bullets use `<strong>` for key tech and `&lt;` for `<`. The site renders them as HTML, and the sync

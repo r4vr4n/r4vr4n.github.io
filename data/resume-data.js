@@ -89,6 +89,7 @@ export const RESUME_DATA = {
         "Rewrote <strong>Construction Monitoring</strong> in 6 months as a modular <strong>React & TypeScript</strong> app, replacing 500+ line useEffects.",
         "Rendered <strong>LiDAR</strong> 3D terrain in <strong>CesiumJS</strong> with flood analysis, map measurement & 360° panoramas (<strong>krpano</strong>).",
         "Shipped live <strong>Mapbox</strong> comments with @mentions & notifications; promoted from Junior to Senior within a year.",
+        "Automated deploys via CI/CD pipelines & preview environments; shipped <strong>Docker</strong> apps on <strong>AWS</strong> (EC2, S3).",
       ],
     },
     {

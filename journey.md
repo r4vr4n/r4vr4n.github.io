@@ -99,13 +99,13 @@ real time over Centrifugo WebSockets.
   3.5-minute wait before tests start.
 - Set up git hooks, lint rules, and a coding rule book used by the team and AI coding agents.
 
-**Infrastructure:** worked hands-on with AWS and Docker.
+**Infrastructure:** deploy pipelines and preview environments; Docker for local development and
+production containers.
 
 **Stack:** TypeScript, React 19, TanStack (Query, Table, Router, Virtual), Zustand, React Flow, ELK.js,
 Monaco · Python, FastAPI, SQLAlchemy, Alembic, Pydantic · PostgreSQL, Neo4j, Snowflake · Temporal,
-Centrifugo, SSE · Auth0 · Playwright, Vitest, pytest · GitHub Actions · AWS, Docker
+Centrifugo, SSE · Auth0 · Playwright, Vitest, pytest · GitHub Actions · Docker
 
-<!-- Add: which AWS services and what runs on them; Docker in production or dev/CI only. -->
 
 <!-- Add: screenshots or a short demo if allowed, what I learned, a favourite technical decision. -->
 
@@ -143,7 +143,7 @@ its services to their own clients under their own brand.
 
 **Stack:** React 17 → 19, TypeScript, MUI v5, React Query, Redux Toolkit, TanStack Table and Virtual,
 Lexical, React Router v6, React Hook Form, Vite, Nx, Cypress, Jest, Storybook · Node.js, Express,
-MongoDB
+MongoDB · Docker
 
 <!-- Add: bundle size before → after. Which CI/CD work was here beyond pre-commit → CI (deploy
 pipelines, preview environments, lint/test gates: confirmed done somewhere, job not yet pinned). -->
@@ -198,10 +198,10 @@ known (confirmed 1 Dec 2026), so keep "faster" without a figure. -->
 ### Across Zeitview
 
 - Beyond the interns, mentored junior engineers and took technical interviews for hiring.
-- Worked hands-on with AWS and Docker.
+- Set up deploy pipelines and preview environments, wrote Dockerfiles, and shipped containerized
+  apps on AWS (EC2, S3).
 
-<!-- Add: which AWS services (EC2, S3, Lambda?) and what was deployed on them; whether Docker ran
-production services or local dev/CI. Confirmed used, details not yet written down. -->
+<!-- Add: which apps ran where, what the pipelines did. EC2 was already provisioned; I worked on it. -->
 
 ### Construction Monitoring
 
