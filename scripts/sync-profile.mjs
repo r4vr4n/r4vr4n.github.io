@@ -168,11 +168,19 @@ const educationSections = data.education.map((edu) =>
   ].join("\n"),
 )
 
+// Same file name the site's "Get PDF" button downloads (scripts/export-pdf.mjs)
+const SITE_URL = "https://r4vr4n.github.io/"
+// Parentheses are percent-encoded too, so no Markdown renderer cuts the link short
+const pdfUrl =
+  SITE_URL +
+  encodeURI(`${name} - ${title} Resume.pdf`).replace(/\(/g, "%28").replace(/\)/g, "%29")
+const journeyUrl = "https://github.com/r4vr4n/r4vr4n.github.io/blob/main/journey.md"
+
 const readme = `# ${name}
 
 **${title}**
 
-📄 **[Download resume (PDF)](https://r4vr4n.github.io/)**
+📄 **[Download resume (PDF)](${pdfUrl})** · [Web version](${SITE_URL}) · [The full story](${journeyUrl})
 
 ## Contact Information
 
@@ -200,13 +208,13 @@ ${jobSections.join("\n\n")}
 
 ${projectSections.join("\n\n")}
 
-## Certifications
-
-${certificationSections.join("\n\n")}
-
 ## Education
 
 ${educationSections.join("\n\n")}
+
+## Certifications
+
+${certificationSections.join("\n\n")}
 `
 
 // =========================================
