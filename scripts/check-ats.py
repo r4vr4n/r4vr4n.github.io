@@ -13,6 +13,8 @@ Setup (once, any machine):
   (Windows: .venv-ats\\Scripts\\pip install pypdf pdfminer.six)
 Usage:
   .venv-ats/bin/python scripts/check-ats.py [path/to/resume.pdf]
+  RESUME_TITLE="Senior Full Stack Developer" .venv-ats/bin/python scripts/check-ats.py variant.pdf
+  (RESUME_TITLE: the headline the PDF was exported with, see export-pdf.mjs)
 Exits 1 if any check fails. Warnings (e.g. a bullet wrapping onto a second
 line) don't fail the run.
 """
@@ -20,6 +22,7 @@ line) don't fail the run.
 import html
 import json
 import logging
+import os
 import re
 import subprocess
 import sys
@@ -42,7 +45,10 @@ def load_resume_data():
         ["node", "--input-type=module", "-e", script],
         capture_output=True, text=True, check=True,
     )
-    return json.loads(out.stdout)
+    data = json.loads(out.stdout)
+    if os.environ.get("RESUME_TITLE"):
+        data["personalInfo"]["title"] = os.environ["RESUME_TITLE"]
+    return data
 
 
 def plain(value):

@@ -170,6 +170,11 @@ h1 {
   vertical-align: middle;
 }
 
+/* Keeps a contact item & its trailing "|" on one line (renderPersonalInfo.js) */
+.contact-group {
+  white-space: nowrap;
+}
+
 .social-icon {
   display: inline-block;
   vertical-align: middle;

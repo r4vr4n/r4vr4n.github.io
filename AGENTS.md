@@ -22,6 +22,11 @@ Personal resume site (static HTML/CSS/vanilla JS, no build step). See [README.md
   stale. Setup for the checker (once per machine): `python3 -m venv .venv-ats && .venv-ats/bin/pip
   install pypdf pdfminer.six` (Windows: `.venv-ats\Scripts\...`). See "Keeping the PDF parseable" below.
 
+  Headline variants: `RESUME_TITLE="..." RESUME_OUT="/abs/out.pdf" node scripts/export-pdf.mjs` swaps
+  only the title under the name while serving the data (the file on disk & the site don't change);
+  check it with the same `RESUME_TITLE` set for `check-ats.py`. The job-hunt repo's
+  `scripts/export-headline-resumes.sh` builds its whole set; rerun it after any resume change.
+
 - The one exception is `LIVE_PROJECTS` in `../r4vr4n/resumecontent.js`. It's maintained by hand
   there, and the script carries it over unchanged and renders it into the README's Projects section.
 - A content change is only done when **both** repos are updated. Commit each repo separately, with the
@@ -103,6 +108,13 @@ the wrong jobs, and the contact details landed inside Experience. Keep these lay
      contain those spaces (pypdf, pdfminer & raw pdf.js all read them), so ignore that one.
    - DailyRemote (dailyremote.com/tools/ats-resume-checker): 0–100 score on format & content. It
      doesn't test reading order (it scored the broken old layout the same), so use it for content.
+   - Affinda (resume-parser.affinda.com/free): commercial ML parser, no signup, says files are never
+     stored. Expand the candidate to see every job's title, company, location & dates. 2 Dec 2026: all 6
+     jobs, education, certification & 125 skills correct.
+   - Workday has no free test tool & parses worse than the others: on 2 Dec 2026 it kept every title &
+     date but filed most company lines under "Role Description" (it only recognised "Solytics Partners")
+     & split "Senior Frontend Developer (Contract)" from "Reconect.ai". Affinda read the same PDF
+     perfectly, so don't redesign the layout for Workday alone; candidates fix its autofill by hand.
    - Scale.jobs (scale.jobs/free-tools/ats-checker): AI score with keyword gaps. Its report URL is
      public & named after the user. Its suggestions often invent facts (coverage %, team counts):
      follow the content rules above and only add what the user confirms is true.

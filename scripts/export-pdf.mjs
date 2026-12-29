@@ -11,6 +11,13 @@
  *   node scripts/export-pdf.mjs
  *   CHROME_PATH="/path/to/chrome" node scripts/export-pdf.mjs
  *
+ * Headline variants (same resume, only the title under the name changes):
+ *   RESUME_TITLE="Senior Full Stack Developer" RESUME_OUT="/abs/path/out.pdf" \
+ *     node scripts/export-pdf.mjs
+ * The title is swapped while serving data/resume-data.js, so the file on disk
+ * and the site never change. Check the variant with the same RESUME_TITLE:
+ *   RESUME_TITLE="..." python3 scripts/check-ats.py /abs/path/out.pdf
+ *
  * Then validate the output: python3 scripts/check-ats.py (see AGENTS.md).
  */
 
@@ -23,7 +30,15 @@ import { fileURLToPath } from "node:url"
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const PDF_NAME = "Rajeev Ranjan - Full-Stack Engineer (Frontend-focused) Resume.pdf"
-const outPath = join(repoRoot, PDF_NAME)
+const outPath = process.env.RESUME_OUT ? resolve(process.env.RESUME_OUT) : join(repoRoot, PDF_NAME)
+const titleOverride = process.env.RESUME_TITLE
+
+// Swaps personalInfo.title in the served data file (see the usage note above)
+function withTitle(source) {
+  const pattern = /(personalInfo:\s*\{\s*name:[^\n]*\n\s*title:\s*)"[^"]*"/
+  if (!pattern.test(source)) throw new Error("personalInfo.title not found in resume-data.js")
+  return source.replace(pattern, `$1${JSON.stringify(titleOverride)}`)
+}
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -67,6 +82,9 @@ function createSiteServer() {
       body = body
         .toString()
         .replace("</head>", `<style>@page { size: ${paper}; }</style></head>`)
+    }
+    if (relPath === "/data/resume-data.js" && titleOverride) {
+      body = withTitle(body.toString())
     }
     res.writeHead(200, { "Content-Type": MIME[extname(filePath)] ?? "application/octet-stream" })
     res.end(body)
@@ -128,4 +146,4 @@ if (failed) {
   console.error("The resume must fit on one page on both A4 and Letter.")
   process.exit(1)
 }
-console.log(`Wrote ${PDF_NAME}`)
+console.log(`Wrote ${outPath}`)

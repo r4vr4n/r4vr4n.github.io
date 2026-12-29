@@ -1,6 +1,6 @@
 import { DOM_IDS } from "../constants/dom-ids.js"
 import { ICONS } from "../utils/icons.js"
-import { getAndClearElement, createSeparatorHTML } from "../utils/dom.js"
+import { getAndClearElement } from "../utils/dom.js"
 
 /**
  * Renders the personal information section.
@@ -29,11 +29,22 @@ export function renderPersonalInfo(personalInfo) {
     `${ICONS.location}${contact.location}`,
   ]
 
+  // Each item & the " | " after it share a no-wrap span, and <wbr> marks the
+  // only place the line may wrap: the items are inline-flex boxes, so a loose
+  // separator could wrap & open the next line with a stray "| ". The
+  // separator is hidden on screen (styles.css).
+  const separator = `<span class="sep"> | </span>`
+  const last = contactItems.length - 1
+
   section.innerHTML = `
     <h1>${name}</h1>
     <h2 class="title-heading">${title}</h2>
     <p class="social-links">${contactItems
-      .map((item) => `<span class="social-link">${item}</span>`)
-      .join(createSeparatorHTML())}</p>
+      .map((item, i) =>
+        i < last
+          ? `<span class="contact-group"><span class="social-link">${item}</span>${separator}</span><wbr>`
+          : `<span class="social-link">${item}</span>`,
+      )
+      .join("")}</p>
   `
 }

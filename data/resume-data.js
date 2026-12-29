@@ -147,7 +147,6 @@ export const RESUME_DATA = {
       "Formik",
     ],
     "UI & Visualization": [
-      "Storybook",
       "Framer Motion",
       "React Flow",
       "ELK.js",
@@ -157,6 +156,7 @@ export const RESUME_DATA = {
       "Plotly.js",
       "React-Konva",
       "Monaco",
+      "Web Workers",
     ],
     Backend: [
       "Node.js",
@@ -167,12 +167,9 @@ export const RESUME_DATA = {
       "WebSockets",
       "Temporal",
       "Microservices",
-      "OAuth2/Auth0",
-      "JWT",
-      "RBAC",
       "Pydantic",
     ],
-    Databases: [
+    "Databases & Auth": [
       "PostgreSQL",
       "MongoDB",
       "Redis",
@@ -180,6 +177,9 @@ export const RESUME_DATA = {
       "Snowflake",
       "SQLAlchemy",
       "Alembic",
+      "OAuth2 (Auth0, Okta)",
+      "JWT",
+      "RBAC",
     ],
     Testing: [
       "Jest",
@@ -188,6 +188,7 @@ export const RESUME_DATA = {
       "Playwright",
       "Cypress",
       "pytest",
+      "Storybook",
     ],
     "DevOps & Cloud": [
       "Git",
@@ -200,14 +201,15 @@ export const RESUME_DATA = {
       "Vite",
       "Webpack",
       "Sentry",
+      "Jira",
+      "Figma",
     ],
     "AI & Practices": [
       "LLM APIs",
       "Claude Code",
       "GitHub Copilot",
-      "Jira",
-      "Figma",
       "WCAG (a11y)",
+      "i18n",
       "Core Web Vitals",
       "Agile/Scrum",
       "Code Review",
